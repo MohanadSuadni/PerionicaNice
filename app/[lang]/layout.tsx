@@ -73,15 +73,7 @@ export async function generateMetadata({
             "laundry pickup",
           ],
 
-    alternates: {
-      canonical: `https://www.perionica-vesa-nice.rs/${lang}`,
-
-      languages: {
-        "sr-RS": "https://www.perionica-vesa-nice.rs/sr",
-        "en-US": "https://www.perionica-vesa-nice.rs/en",
-        "ru-RU": "https://www.perionica-vesa-nice.rs/ru",
-      },
-    },
+  
 
     openGraph: {
       title: currentSeo.title,

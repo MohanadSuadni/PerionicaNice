@@ -294,12 +294,12 @@ export async function generateMetadata({
     description: t.description,
     alternates: {
       canonical: pageUrl,
-      languages: {
-        sr: `${SITE_URL}/sr/${SLUG}`,
-        en: `${SITE_URL}/en/${SLUG}`,
-        ru: `${SITE_URL}/ru/${SLUG}`,
-        "x-default": `${SITE_URL}/sr/${SLUG}`,
-      },
+  languages: {
+  "sr-RS": `${SITE_URL}/sr/${SLUG}`,
+  "en-US": `${SITE_URL}/en/${SLUG}`,
+  "ru-RU": `${SITE_URL}/ru/${SLUG}`,
+  "x-default": `${SITE_URL}/sr/${SLUG}`,
+},
     },
     openGraph: {
       type: "website",

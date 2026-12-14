@@ -123,6 +123,7 @@ async function getPost(
   return data as BlogPost | null;
 }
 
+
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
@@ -132,21 +133,20 @@ export async function generateMetadata({
     return {};
   }
 
-  const post = await getPost(
-    lang,
-    slug
-  );
+  const post = await getPost(lang, slug);
 
   if (!post) {
     return {};
   }
 
-  const translation =
-    post.blog_post_translations?.[0];
+  const translation = post.blog_post_translations?.[0];
 
   if (!translation) {
     return {};
   }
+
+  const canonicalUrl =
+    `https://www.perionica-vesa-nice.rs/${lang}/blog/${slug}`;
 
   return {
     title:
@@ -158,6 +158,10 @@ export async function generateMetadata({
       translation.excerpt ||
       undefined,
 
+    alternates: {
+      canonical: canonicalUrl,
+    },
+
     openGraph: {
       title:
         translation.seo_title ||
@@ -167,6 +171,8 @@ export async function generateMetadata({
         translation.seo_description ||
         translation.excerpt ||
         undefined,
+
+      url: canonicalUrl,
 
       images: post.featured_image
         ? [
@@ -184,6 +190,7 @@ export async function generateMetadata({
     },
   };
 }
+
 
 export default async function BlogPostPage({
   params,

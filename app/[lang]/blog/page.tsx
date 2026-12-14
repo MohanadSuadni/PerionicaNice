@@ -5,6 +5,7 @@ import type { Locale } from "@/types/dict";
 import { Footer, Navbar } from "@/components";
 import FloatingCallButton from "@/components/FloatingCallButton";
 import MiniGalleryScroller from "@/components/MiniGalleryScroller";
+import type { Metadata } from "next";
 
 type BlogPageProps = {
   params: Promise<{
@@ -27,6 +28,56 @@ type BlogPost = {
 };
 
 const allowedLanguages: Locale[] = ["sr", "en", "ru"];
+
+
+export async function generateMetadata({
+  params,
+}: BlogPageProps): Promise<Metadata> {
+  const { lang } = await params;
+
+  if (!allowedLanguages.includes(lang)) {
+    return {};
+  }
+
+  const seo = {
+    sr: {
+      title: "Blog | Perionica Nice",
+      description:
+        "Najnovije vesti, korisni saveti i informacije iz sveta pranja i nege veša.",
+    },
+    en: {
+      title: "Blog | Perionica Nice",
+      description:
+        "Latest news, useful tips and information about laundry and garment care.",
+    },
+    ru: {
+      title: "Блог | Perionica Nice",
+      description:
+        "Новости, полезные советы и информация о стирке и уходе за одеждой.",
+    },
+  };
+
+  const canonicalUrl =
+    `https://www.perionica-vesa-nice.rs/${lang}/blog`;
+
+  return {
+    title: seo[lang].title,
+    description: seo[lang].description,
+
+    alternates: {
+      canonical: canonicalUrl,
+    },
+
+    openGraph: {
+      title: seo[lang].title,
+      description: seo[lang].description,
+      url: canonicalUrl,
+      type: "website",
+      siteName: "Perionica Nice",
+    },
+  };
+}
+
 
 const WHATSAPP_NUMBER = " 381692121985"; // Replace with your actual WhatsApp number
 
